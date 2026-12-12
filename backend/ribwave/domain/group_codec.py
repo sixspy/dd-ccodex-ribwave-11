@@ -258,6 +258,7 @@ class GroupCodec:
         )
         group.uecp = view
         group.crc_mode = "computed"
+        group.seq_no = view.get("sqc")
         return group
 
     def _assemble(
@@ -266,6 +267,7 @@ class GroupCodec:
         checks: tuple[int, int, int, int],
         crc_mode: str,
         uecp: dict | None,
+        seq_no: int | None = None,
     ) -> RdsGroup:
         block_b = words[1]
         version = "B" if (block_b >> 11) & 1 else "A"
@@ -297,6 +299,7 @@ class GroupCodec:
             crc_mode=crc_mode,
             reports=tuple(reports),
             uecp=uecp,
+            seq_no=seq_no,
         )
 
 

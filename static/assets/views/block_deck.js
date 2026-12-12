@@ -53,13 +53,14 @@ window.BlockDeck = {
         </div>
         <div class="sub">
           {{ preview.crc_label || '还没有校验' }}
+          <span v-if="preview.seq_no !== null && preview.seq_no !== undefined"> · 组序字节 {{ preview.seq_no }}</span>
           <span v-if="preview.ps_pair"> · 节目名段 {{ preview.ps_pair }}</span>
           <span v-if="preview.clock && preview.clock.iso"> · {{ preview.clock.iso }}</span>
           <span v-if="preview.radiotext && preview.radiotext.text"> · 文本 {{ preview.radiotext.text }}</span>
         </div>
         <div class="sub">{{ afText }}</div>
         <ul class="reasons" v-if="preview.reasons && preview.reasons.length">
-          <li v-for="(reason, index) in preview.reasons" :key="index">{{ reason.text }}</li>
+          <li v-for="(reason, index) in preview.reasons" :key="index" :class="{ hold: reason.code === 'SEQ_OUT_OF_WINDOW' }">{{ reason.text }}</li>
         </ul>
       </div>
       <div class="blocks" v-if="showBlocks">

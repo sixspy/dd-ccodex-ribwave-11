@@ -83,6 +83,14 @@ CREATE TABLE IF NOT EXISTS reject_pile (
     FOREIGN KEY (reel_id) REFERENCES incoming_reels(id)
 );
 
+CREATE TABLE IF NOT EXISTS seq_window (
+    pi_hex TEXT NOT NULL,
+    encoder_lane TEXT NOT NULL,
+    high_seq INTEGER NOT NULL,
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY (pi_hex, encoder_lane)
+);
+
 CREATE TABLE IF NOT EXISTS tx_power (
     id INTEGER PRIMARY KEY,
     site_code TEXT NOT NULL,
@@ -109,16 +117,21 @@ def row_dict(row: sqlite3.Row | None) -> dict | None:
 
 
 class DeskConnection:
-    def __init__(self, path: Path) -> None:
+    def __init__(self, path: Path, immediate: bool = False) -> None:
         self.path = Path(path)
+        self.immediate = bool(immediate)
         self._con: sqlite3.Connection | None = None
 
     def __enter__(self) -> DeskConnection:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self._con = sqlite3.connect(self.path)
+        self._con = sqlite3.connect(self.path, timeout=30.0)
         self._con.row_factory = sqlite3.Row
         self._con.execute("PRAGMA foreign_keys = ON")
+        self._con.execute("PRAGMA busy_timeout = 30000")
         self._con.executescript(SCHEMA)
+        if self.immediate:
+            # 写事务一上来就拿写锁，并发推进在此串行，杜绝两路同写互覆。
+            self._con.execute("BEGIN IMMEDIATE")
         return self
 
     def __exit__(self, exc_type, exc, tb) -> bool:

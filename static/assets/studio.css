@@ -160,6 +160,9 @@ textarea { min-height: 96px; resize: vertical; }
 }
 .chip.good { color: var(--teal); }
 .chip.bad { color: var(--coral); }
+.chip.hold { color: #e6c078; }
+.reel-card.hold { box-shadow: inset 3px 0 0 #e6c078; }
+.reasons li.hold { color: #e6c078; font-weight: 650; }
 
 .composer { padding: 0 14px 12px; display: grid; gap: 8px; }
 .composer .row { justify-content: flex-end; }
@@ -226,6 +229,7 @@ textarea { min-height: 96px; resize: vertical; }
   font-size: 12px;
 }
 .empty { color: var(--muted); padding: 8px; }
+.tiny-note { margin: 2px 0 0; font-size: 11px; color: #e6c078; }
 .sheet { min-height: 100%; }
 .book-grid, .scrap-grid {
   display: grid;

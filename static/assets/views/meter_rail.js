@@ -60,7 +60,7 @@ window.MeterRail = {
         </div>
       </section>
       <section class="rail-block">
-        <header class="rail-head"><h2>废组匣</h2></header>
+        <header class="rail-head"><h2>废组匣</h2><p class="sub tiny-note">甲路径：组序超窗当场丢弃，不入匣不留载荷</p></header>
         <div class="rail-scroll">
           <article v-for="ticket in scrap" :key="ticket.id" class="scrap-card">
             <strong>{{ ticket.reel_no || ('带轴 ' + ticket.reel_id) }}</strong>

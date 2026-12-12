@@ -55,6 +55,7 @@ class RdsGroup:
     crc_mode: str
     reports: tuple[BlockReport, ...]
     uecp: dict | None = None
+    seq_no: int | None = None
 
     @property
     def pi_hex(self) -> str:
